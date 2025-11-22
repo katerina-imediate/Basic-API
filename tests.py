@@ -7,29 +7,30 @@ BASE_URL= "http://localhost:5000"
 class MyTest(unittest.TestCase):
 
     def test_requests(self):
-
+ 
 ## Post request test
+        # TO-DO --> handle duplicate fields on api methods
         user = {
-        "email": "trst@test.com",
-        "name": "Kat",
-        "address": "This is the data we created.",
-        "test": "500 server err"
-}
+                "email": "lkl@test.com",
+                "name": "kj",
+                "address": "kikiy."
+                #"address": "Nothing."
+        }
         headers = {'Content-type': 'application/json', 'Accept': 'text/plain'}
         response = requests.post(BASE_URL  + "/users", json=user, headers=headers)
 
         self.assertEqual(response.status_code, 200, "Unexpected status code")
         print(response.status_code, response.text)
 
-## 500 server error
+## 500 server error , empty payload
         user = {
-                "email": "500@test.com",
-                # "name": "Kat",
-                "address": "This is the data we created.",
-                "test": "500 server err"
-        }
+                # "email": "500@test.com",
+                # "name5": "Kat_post",
+                # "address": "This is the data we created.",
+                # "test": "500 server err"
+                }
         headers = {'Content-type': 'application/json', 'Accept': 'text/plain'}
-        response = requests.post(BASE_URL  + "/users", json=user, headers=headers)
+        response = requests.post(BASE_URL + "/users", json=user, headers=headers)
 
         self.assertEqual(response.status_code, 500, "Unexpected status code")
         print(response.status_code, response.text)
@@ -48,10 +49,8 @@ class MyTest(unittest.TestCase):
         update_user = {
         "email": "updated@test.com",
         "name": "Update",
-        "address": "This is the updated user",
-        "name": "Update_2",
+        "address": "This is the updated user"
         }
-
         update_response=requests.put(BASE_URL + "/users/4", json=update_user, headers=headers)
         self.assertEqual(update_response.status_code, 200, "Unexpected status code")
         print(update_user)

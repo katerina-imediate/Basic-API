@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, request
 import sqlite3
+import werkzeug
 
 app = Flask(__name__)
 
@@ -64,7 +65,10 @@ def create_user():
     conn.close()
 
     ## Return a success message
-    return jsonify({'message': 'User created successfully'})
+    if data:
+         return jsonify({'message': 'User created successfully'})
+    else:
+         return jsonify({'message': '500 Internal Server Error'}), 500
 
 ## Endpoint to update an existing user
 @app.route('/users/<int:user_id>', methods=['PUT'])
@@ -75,13 +79,12 @@ def update_user(user_id):
     email = data['email']
     address = data['address']
 
-
     ## Connect to the database
     conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
 
     ## Execute the SQL query to update the user
-    cursor.execute('UPDATE users SET name = ?, email = ?,  address = ? WHERE id = ?', (name, email, address,user_id))
+    cursor.execute('UPDATE users SET name = ?, email = ?,  address = ? WHERE id = ?', (name, email, address, user_id))
     conn.commit()
 
     ## Close the cursor and the database connection
@@ -107,6 +110,13 @@ def delete_user(user_id):
     conn.close()
     ## Return a success message
     return jsonify({'message': 'User deleted successfully'})
+
+# @app.errorhandler(werkzeug.exceptions.BadRequest)
+# def handle_bad_request(e):
+#     return 'bad request!', 400
+
+# or, without the decorator
+# app.register_error_handler(400, handle_bad_request)
 
 if __name__ == '__main__':
     app.run(host="http://127.0.0.1", port=5000, debug=False)

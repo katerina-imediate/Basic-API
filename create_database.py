@@ -12,10 +12,10 @@ print('SQLite Version is {}'.format(result))
 
 ## Create a table called "users"
 cursor.execute('''CREATE TABLE users(
-                    id INTEGER PRIMARY KEY,
-                    name TEXT,
-                    email TEXT,
-                    address TEXT
+                    id INTEGER PRIMARY KEY ,
+                    name TEXT unique,
+                    email TEXT unique,
+                    address TEXT unique
                 )''')
 ## Insert  data into the "users" table
 cursor.execute('''INSERT INTO users VALUES ('1', 'John Doe', 'johndoe@example.com', 'England'),
