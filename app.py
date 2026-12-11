@@ -4,6 +4,7 @@ import werkzeug
 
 app = Flask(__name__)
 
+
 ## Endpoint to retrieve all users
 @app.route('/users', methods=['GET'])
 def get_users():
@@ -21,6 +22,7 @@ def get_users():
 
     ## Return the users as JSON
     return jsonify(users)
+
 
 ## Endpoint to retrieve a specific user by ID
 @app.route('/users/<int:user_id>', methods=['GET'])
@@ -42,6 +44,7 @@ def get_user(user_id):
         return jsonify(user)
     else:
         return jsonify({'message': 'User not found'}), 404
+
 
 ## Endpoint to create a new user
 @app.route('/users', methods=['POST'])
@@ -66,9 +69,10 @@ def create_user():
 
     ## Return a success message
     if data:
-         return jsonify({'message': 'User created successfully'})
+        return jsonify({'message': 'User created successfully'})
     else:
-         return jsonify({'message': '500 Internal Server Error'}), 500
+        return jsonify({'message': '500 Internal Server Error'}), 500
+
 
 ## Endpoint to update an existing user
 @app.route('/users/<int:user_id>', methods=['PUT'])
@@ -94,6 +98,7 @@ def update_user(user_id):
     ## Return a success message
     return jsonify({'message': 'User updated successfully'})
 
+
 ## Endpoint to delete a user
 @app.route('/users/<int:user_id>', methods=['DELETE'])
 def delete_user(user_id):
@@ -102,14 +107,22 @@ def delete_user(user_id):
     cursor = conn.cursor()
 
     ## Execute the SQL query to delete the user
-    cursor.execute('DELETE FROM users WHERE id = ?', (user_id,))
+    cursor.execute('DELETE  FROM users WHERE id = ?', (user_id,))
+    user = cursor.fetchone()
     conn.commit()
 
     ## Close the cursor and the database connection
     cursor.close()
     conn.close()
     ## Return a success message
-    return jsonify({'message': 'User deleted successfully'})
+    ## Check if the user exists
+    if user:
+        return jsonify({'message': 'User deleted successfully'})
+    else:
+        return jsonify({'message': 'User not found'})
+
+
+
 
 # @app.errorhandler(werkzeug.exceptions.BadRequest)
 # def handle_bad_request(e):
